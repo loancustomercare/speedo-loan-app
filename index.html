@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Title replaced as per instruction -->
+    <title>Speedo Loan App – Instant Personal Loan | Fast Approval & Quick Disbursal</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Top Helpline Banner */
+        .helpline-banner {
+            background-color: #2563eb;
+            color: #ffffff;
+            text-align: center;
+            padding: 12px 24px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 0 0 12px 12px;
+            margin-bottom: 16px;
+        }
+
+        .helpline-banner i {
+            margin-right: 8px;
+        }
+
+        /* Security Alert Bar */
+        .security-alert {
+            background-color: #fef2f2;
+            border-left: 6px solid #dc2626;
+            padding: 16px 24px;
+            margin: 16px auto;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: #991b1b;
+        }
+
+        .security-alert p {
+            margin-bottom: 6px;
+        }
+
+        .security-alert strong {
+            font-weight: 700;
+        }
+
+        .security-alert .hindi {
+            font-weight: 500;
+            color: #7f1d1d;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+
+        .alert-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .alert-grid > div {
+            flex: 1 1 240px;
+        }
+
+        /* Header / Nav */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1e293b;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #2563eb;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 10px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #2563eb;
+            color: #2563eb;
+        }
+
+        .btn-outline:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* Hero */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            padding: 48px 0 64px;
+        }
+
+        .hero-content {
+            flex: 1 1 500px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            font-weight: 600;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            color: #0f172a;
+        }
+
+        .hero h1 span {
+            color: #2563eb;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #475569;
+            margin-bottom: 24px;
+            max-width: 550px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin: 24px 0 32px;
+        }
+
+        .hero-stats .stat-item h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .hero-stats .stat-item p {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .hero-image {
+            flex: 1 1 380px;
+            background: linear-gradient(145deg, #eef2ff, #ffffff);
+            border-radius: 36px;
+            padding: 24px;
+            box-shadow: 0 25px 40px -18px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 24px;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+            background: #f8fafc;
+            padding: 14px 22px;
+            border-radius: 60px;
+            width: fit-content;
+        }
+
+        .trust-badge i {
+            color: #22c55e;
+            font-size: 1.4rem;
+        }
+
+        /* Sections common */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #475569;
+            max-width: 650px;
+            margin-bottom: 40px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-center .section-subtitle {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .about-card {
+            background: #f8fafc;
+            padding: 28px;
+            border-radius: 24px;
+            transition: 0.2s;
+        }
+
+        .about-card i {
+            font-size: 2rem;
+            color: #2563eb;
+            margin-bottom: 16px;
+        }
+
+        .about-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .about-card p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            margin: 48px 0;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 32px 24px;
+            border-radius: 28px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+        }
+
+        .service-card:hover {
+            border-color: #2563eb;
+            box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .service-icon {
+            background: #dbeafe;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 18px;
+            margin-bottom: 24px;
+        }
+
+        .service-icon i {
+            font-size: 1.8rem;
+            color: #2563eb;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: #475569;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .service-link {
+            font-weight: 600;
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        /* Stats counter */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 28px;
+            background: #0f172a;
+            color: white;
+            padding: 48px 32px;
+            border-radius: 40px;
+            margin: 64px 0;
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1;
+            color: #93c5fd;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-top: 8px;
+        }
+
+        /* Blog */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            margin: 40px 0;
+        }
+
+        .blog-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .blog-content {
+            padding: 24px;
+        }
+
+        .blog-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .blog-content p {
+            color: #475569;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* Testimonials */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            margin: 40px 0;
+        }
+
+        .testimonial-card {
+            background: #f8fafc;
+            padding: 28px;
+            border-radius: 24px;
+        }
+
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-card h4 {
+            font-size: 1.1rem;
+            margin: 8px 0 4px;
+        }
+
+        .verified {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #22c55e;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .testimonial-card .location {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Loan Calculator */
+        .calculator-box {
+            background: #f1f5f9;
+            border-radius: 36px;
+            padding: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin: 48px 0;
+        }
+
+        .calc-left {
+            flex: 1 1 300px;
+        }
+
+        .calc-right {
+            flex: 1 1 300px;
+            background: white;
+            padding: 32px;
+            border-radius: 28px;
+            box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.08);
+        }
+
+        .calc-item {
+            margin-bottom: 28px;
+        }
+
+        .calc-item label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .calc-item input[type="range"] {
+            width: 100%;
+            margin: 8px 0;
+        }
+
+        .calc-item .value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .calc-summary p {
+            margin: 12px 0;
+            font-size: 1.1rem;
+        }
+
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 20px 0;
+        }
+
+        .faq-question {
+            font-size: 1.15rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .faq-answer {
+            margin-top: 12px;
+            color: #475569;
+            font-size: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: #f8fafc;
+            padding: 48px;
+            border-radius: 40px;
+            margin: 48px 0;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 2rem;
+            margin-bottom: 24px;
+            color: #0f172a;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .contact-info a {
+            color: #2563eb;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info i {
+            font-size: 1.5rem;
+        }
+
+        /* CTA Footer */
+        .partner-cta {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            padding: 64px 40px;
+            border-radius: 48px;
+            text-align: center;
+            margin: 64px 0;
+        }
+
+        .partner-cta h2 {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+        }
+
+        .partner-cta p {
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .footer {
+            padding: 48px 0 24px;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .navbar { flex-direction: column; gap: 16px; }
+            .section-title { font-size: 1.8rem; }
+            .calculator-box { padding: 24px; }
+            .contact-info { flex-direction: column; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Helpline Banner - Added as per instruction -->
+    <div class="helpline-banner">
+        <i class="fas fa-headset"></i> Speedo Loan App Customer Care Helpline Number - 7667142217
+    </div>
+
+    <div class="container">
+        <!-- Security alert banner -->
+        <div class="security-alert">
+            <p><strong>⚠️ Security Alert / सुरक्षा चेतावनी</strong></p>
+            <p>Fraudsters are sending fake payment requests via WhatsApp, SMS, and social media, impersonating speedoloan.com employees. Stay alert:</p>
+            <p class="hindi">धोखेबाज़ WhatsApp, SMS और सोशल मीडिया के माध्यम से नकली भुगतान अनुरोध भेज रहे हैं, जो speedoloan.com के कर्मचारियों के रूप में पहचान बना रहे हैं। सतर्क रहें:</p>
+            <div class="alert-grid">
+                <div><i class="fas fa-times-circle" style="color:#dc2626; margin-right:6px;"></i> Do not click unknown links or reply to suspicious messages.</div>
+                <div><i class="fas fa-envelope" style="color:#dc2626; margin-right:6px;"></i> Verify email IDs and domains before engaging.</div>
+                <div><i class="fas fa-phone-alt" style="color:#dc2626; margin-right:6px;"></i> Be cautious of calls or messages claiming to be from us.</div>
+            </div>
+            <p style="margin-top:12px;"><strong>speedoloan.com</strong> is not responsible for losses from payments to unverified persons or links.</p>
+            <p class="hindi"><strong>सुरक्षित भुगतान:</strong> Pay only through our official website speedoloan.com or authorized link. Do not trust any unknown number/link.</p>
+            <p style="margin-top:8px; font-weight:500;">— Team SpeedoLoan</p>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo">Speedo<span>Loan</span></div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Services</a>
+                <a href="#">Blog</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <a href="#" class="btn">Apply Now</a>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fas fa-bolt" style="margin-right:6px;"></i> 5 minute disbursal</div>
+                <h1>Instant Personal Loans<br><span>Fast Approval & Quick Disbursal</span></h1>
+                <!-- Description remains exactly the same as requested -->
+                <p>Get an instant personal loan of up to ₹5 lakh for salaried professionals, credited to your account in just 5 minutes. Experience a 100% digital, paperless process with no branch visits required.</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>5+</h3>
+                        <p>Years of experience</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>10k+</h3>
+                        <p>Happy borrowers</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>₹100Cr+</h3>
+                        <p>Loans disbursed</p>
+                    </div>
+                </div>
+                <a href="#" class="btn">Apply Now <i class="fas fa-arrow-right" style="margin-left:8px;"></i></a>
+                <div class="trust-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Trusted by 10,000+ happy borrowers across India</span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-hand-holding-usd" style="font-size: 8rem; color: #2563eb; opacity: 0.8;"></i>
+                <p style="margin-top:16px; font-weight:500;">100% digital & paperless</p>
+            </div>
+        </section>
+
+        <!-- About SpeedoLoan -->
+        <section style="margin: 64px 0;">
+            <h2 class="section-title text-center">Fast & Easy Personal Loans for Every Financial Need</h2>
+            <p class="section-subtitle text-center" style="margin-left:auto; margin-right:auto;">SpeedoLoan offers instant personal loans online with quick approval, minimal documentation and fast disbursal. Our 100% digital process ensures a smooth, transparent, and hassle-free borrowing experience anytime, anywhere.</p>
+            <div class="about-grid">
+                <div class="about-card"><i class="fas fa-check-circle"></i><h3>Instant Loan Approval</h3><p>Get approved in minutes with our automated system.</p></div>
+                <div class="about-card"><i class="fas fa-rocket"></i><h3>Quick Disbursal</h3><p>Money in your account within 5 minutes of approval.</p></div>
+                <div class="about-card"><i class="fas fa-file-alt"></i><h3>Minimal Documentation</h3><p>Only basic KYC documents required.</p></div>
+                <div class="about-card"><i class="fas fa-lock"></i><h3>Secure & Trusted Platform</h3><p>Bank-grade encryption and RBI compliance.</p></div>
+                <div class="about-card"><i class="fas fa-star"></i><h3>Best Digital Lending Experience</h3><p>Seamless end-to-end online process.</p></div>
+                <div class="about-card"><i class="fas fa-headset"></i><h3>Dedicated Customer Support</h3><p>Experts available to assist you at every step.</p></div>
+            </div>
+            <div style="display: flex; gap: 48px; justify-content: center; margin-top: 32px;">
+                <div style="text-align:center;"><span style="font-size:2rem; font-weight:800; color:#2563eb;">100k+</span><p style="color:#64748b;">App Downloads</p></div>
+                <div style="text-align:center;"><span style="font-size:2rem; font-weight:800; color:#2563eb;">₹100 Cr+</span><p style="color:#64748b;">Total Loans Given</p></div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section>
+            <h2 class="section-title text-center">SpeedoLoan Services You Can Trust</h2>
+            <p class="section-subtitle text-center" style="margin-left:auto; margin-right:auto;">Experience fast, reliable digital loan services with instant approvals, simple online steps and smooth disbursal designed to make borrowing easy and stress-free.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Instant Personal Loan</h3>
+                    <p>Apply online within minutes and enjoy fast access to funds with easy documentation and a smooth, hassle-free application process designed for quick approvals.</p>
+                    <a href="#" class="service-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-check-double"></i></div>
+                    <h3>Fast Approval</h3>
+                    <p>Our smart and secure verification process helps eligible users get faster loan approvals with a smooth, transparent, and hassle-free digital experience.</p>
+                    <a href="#" class="service-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>100% Secure Process</h3>
+                    <p>Your personal and financial information is protected through secure verification and advanced encryption, ensuring safe, private, and reliable data handling.</p>
+                    <a href="#" class="service-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-clock"></i></div>
+                    <h3>Quick Disbursal</h3>
+                    <p>Once approved, your loan amount is instantly disbursed to your bank account through a secure, fast, and fully digital transfer process with minimal processing time.</p>
+                    <a href="#" class="service-link">Learn More →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div><div class="stat-number">0+</div><div class="stat-label">Loans Disbursed</div></div>
+            <div><div class="stat-number">0+</div><div class="stat-label">Happy Customers</div></div>
+            <div><div class="stat-number">0%</div><div class="stat-label">Approval Rate</div></div>
+            <div><div class="stat-number">0min</div><div class="stat-label">Avg Approval Time</div></div>
+        </div>
+
+        <!-- Blog Section -->
+        <section>
+            <h2 class="section-title">Expert Financial Advice & Loan Tips</h2>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-content">
+                        <h3>Expert Strategies to Elevate Your Business to the Next Level</h3>
+                        <p>Staying ahead in today's competitive market requires more than just hard work—it requires smart strategies and the right financial guidance.</p>
+                        <a href="#" class="service-link">Learn More →</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-content">
+                        <h3>Actionable Financial Tips to Drive Long-Term Success</h3>
+                        <p>The path long-term business success is paved with smart financial decisions. In this blog, we explore the steps you need to take.</p>
+                        <a href="#" class="service-link">Learn More →</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-content">
+                        <h3>Transforming Financial Challenges into Opportunities for Growth</h3>
+                        <p>This blog offers strategic insights on how to over financial hurdles, maximize resources, and turn challenges into stepping stones.</p>
+                        <a href="#" class="service-link">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Stories / Testimonials -->
+        <section>
+            <h2 class="section-title">What Our Customers Say About SpeedoLoan</h2>
+            <p class="section-subtitle">Hear directly from our verified borrowers about how SpeedoLoan helped them manage unexpected expenses and financial needs.</p>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <div class="verified"><i class="fas fa-check-circle"></i> Verified Borrower</div>
+                    <h4>Kirti</h4>
+                    <p class="location">Verified Client, Faridabad</p>
+                    <p style="margin-top:12px;">Quick disbursal helped me during a medical emergency. Completely digital and transparent.</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <div class="verified"><i class="fas fa-check-circle"></i> Verified Borrower</div>
+                    <h4>Piyush Kumar</h4>
+                    <p class="location">Verified Client, Bareilly</p>
+                    <p style="margin-top:12px;">Applied for a personal loan and got approval within minutes. Highly recommended.</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <div class="verified"><i class="fas fa-check-circle"></i> Verified Borrower</div>
+                    <h4>Ruksar</h4>
+                    <p class="location">Verified Client, Delhi</p>
+                    <p style="margin-top:12px;">Minimal documents, no branch visit, and money came fast. Great experience.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loan Calculator -->
+        <section style="margin: 64px 0;">
+            <h2 class="section-title text-center">Calculate your Loan</h2>
+            <div class="calculator-box">
+                <div class="calc-left">
+                    <div class="calc-item">
+                        <label>Loan Amount ₹</label>
+                        <span class="value">₹1,00,000</span>
+                        <input type="range" min="10000" max="500000" value="100000" disabled>
+                        <div style="display:flex; justify-content:space-between; color:#64748b; font-size:0.9rem;"><span>₹10k</span><span>₹5L</span></div>
+                    </div>
+                    <div class="calc-item">
+                        <label>Loan Tenure (Days)</label>
+                        <span class="value">40 Days</span>
+                        <input type="range" min="7" max="365" value="40" disabled>
+                    </div>
+                    <div class="calc-item">
+                        <label>Interest %</label>
+                        <span class="value">1%</span>
+                        <input type="range" min="1" max="30" value="1" disabled>
+                    </div>
+                </div>
+                <div class="calc-right">
+                    <h3 style="margin-bottom:20px;">Loan Summary</h3>
+                    <div class="calc-summary">
+                        <p><strong>Loan:</strong> ₹1,00,000</p>
+                        <p><strong>Tenure:</strong> 40 Days</p>
+                        <p><strong>Interest:</strong> 1%</p>
+                        <hr style="margin:20px 0; border-color:#e2e8f0;">
+                        <p><strong>Total Repayment:</strong> ₹1,01,000 (approx)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Speak to experts -->
+        <div style="background:#f8fafc; padding:48px; border-radius:40px; margin:48px 0;">
+            <h3 style="font-size:2rem; font-weight:700; margin-bottom:16px;">Speak to Our Loan Experts</h3>
+            <p style="max-width:800px; color:#475569;">With over 5+ years of experience in the digital lending sector, our experts are ready to provide reliable guidance at every step of the loan process. We understand your needs and help you choose the right loan. Whether it's the process or eligibility, we ensure you get your loan quickly, easily and with complete confidence.</p>
+        </div>
+
+        <!-- Contact Us Section - Newly Added -->
+        <section id="contact" class="contact-section">
+            <h2>Contact Us</h2>
+            <div class="contact-info">
+                <a href="tel:7667142217"><i class="fas fa-phone-alt"></i> Mobile Number: 7667142217</a>
+                <a href="mailto:loanrepayment446@gmail.com"><i class="fas fa-envelope"></i> Email: loanrepayment446@gmail.com</a>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section>
+            <h2 class="section-title text-center">Your Questions, Answered</h2>
+            <div style="max-width:900px; margin:40px auto;">
+                <div class="faq-item">
+                    <div class="faq-question">What is SpeedoLoan?<i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">SpeedoLoan is a 100% digital personal loan platform. You apply online, submit minimal documents, and get approval within minutes. The loan amount is disbursed directly into your bank account — no branch visit required.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How much loan can I get?<i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">You can get a personal loan ranging from ₹10,000 to ₹5,00,000 depending on your eligibility, income, and credit profile.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What are the eligibility criteria?<i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">You must be an Indian citizen, aged between 21–58 years, with a minimum monthly income of ₹15,000. Both salaried and self-employed individuals are eligible to apply.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What documents are required?<i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Only basic KYC documents are required — Aadhaar card, PAN card, last 3 months bank statement, and a selfie. No physical documents or branch visit needed.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How long does disbursal take?<i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Once your application is approved, the loan amount is disbursed directly into your registered bank account within 24 hours.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What are the interest rates?<i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Interest rates start from 18% per annum and vary based on your credit profile, loan amount, and tenure. Full details are provided before you accept the loan offer.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How can I repay?<i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">You can repay via auto-debit (NACH mandate), UPI, net banking, or through our online repayment portal. We offer flexible EMI options to suit your budget.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Is my data secure?<i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Absolutely. We use bank-grade SSL encryption and comply with all RBI digital lending guidelines to ensure your data is fully protected.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What are the repayment tenures?<i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">SpeedoLoan offers flexible repayment tenures ranging from 3 months to 36 months. You can choose a tenure that best fits your repayment capacity.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Are there any processing fees?<i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Yes, a nominal processing fee is charged at the time of loan disbursal. The exact fee is disclosed upfront before you accept the loan offer — no hidden charges.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can I prepay or foreclose my loan?<i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Yes, you can prepay or foreclose your loan
