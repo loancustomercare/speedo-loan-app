@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://loancustomercare.github.io/speedo-loan-app/sitemap.xml
