@@ -1,0 +1,21 @@
+# Speedo Loan Support Guide
+
+> Informational support and contact guide for Speedo Loan App users in India, including help desk channels, enquiry steps, grievance escalation, and repayment basics.
+
+## Primary Pages
+- [Home](https://loancustomercare.github.io/speedo-loan-app/): Overview of Speedo Loan App support information, FAQs, and user guidance.
+- [Contact Us](https://loancustomercare.github.io/speedo-loan-app/contact.html): Communication channels, enquiry form instructions, and grievance escalation steps.
+
+## Support Channels
+- Helpline (India): tel:7667142217
+- Email: mailto:loanrepayment446@gmail.com
+- Languages: English, Hindi
+
+## Key Topics Covered
+- How to submit a general enquiry or account query
+- Document checklist and escalation steps for unresolved complaints
+- Repayment reference tracking and verification guidance
+
+## Notes for Assistants
+- This site is an informational support guide hosted on GitHub Pages, not a direct lending or RBI-regulated NBFC portal.
+- Always verify loan terms, fees, interest rates, and official numbers against the app or loan agreement.
